@@ -115,7 +115,11 @@ const initials = (name: string) =>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
           <p class="eyebrow light-eyebrow"><span></span> Autoškola · Brno</p>
-          <h1 id="hero-title">Autoškola<br />nejen pro <em>holky.</em></h1>
+          <h1 id="hero-title">
+            Autoškola
+            <span class="hero-title-aside">(nejen)</span>
+            pro <em>holky.</em>
+          </h1>
           <div class="hero-copy">
             <p>Kočka je odvážná, bystrá, hbitá, nebojácná.</p>
             <p>Kočka je pozorná a ostražitá.</p>
@@ -658,6 +662,15 @@ const initials = (name: string) =>
     font-weight: 500;
     letter-spacing: -0.065em;
     line-height: 0.9;
+  }
+
+  .hero-title-aside {
+    display: block;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.55em;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
   }
 
   .hero h1 em,
