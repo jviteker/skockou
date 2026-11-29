@@ -27,7 +27,7 @@ npm run build
 5. Ve **Site configuration → Notifications → Emails and webhooks → Form submission notifications** nastavte e-mailové upozornění na `d.vitekerova@gmail.com`.
 6. V **Domain management** přidejte `www.jezdiskockou.cz` a nastavte DNS podle údajů, které Netlify zobrazí. Pro hlavní doménu `jezdiskockou.cz` lze nastavit přesměrování na `www`.
 
-Formuláře `kontakt` a `recenze` odesílá Netlify Forms na stránku `/dekujeme/` a obsahují honeypot proti jednoduchému spamu. Před nasazením domény je potřeba provést zkušební odeslání a ověřit notifikační e-mail. Dostupnost formulářů a limity se řídí aktuálním tarifem Netlify.
+Formulář `kontakt` odesílá Netlify Forms na stránku `/dekujeme/` a obsahuje honeypot proti jednoduchému spamu. Před nasazením domény je potřeba provést zkušební odeslání a ověřit notifikační e-mail. Dostupnost formulářů a limity se řídí aktuálním tarifem Netlify.
 
 ## Ceník a dokumenty
 
@@ -35,7 +35,7 @@ Ceník odpovídá položkám uvedeným na původním webu. PDF formulář žádo
 
 ## Recenze
 
-Recenze odeslané formulářem „Podělte se o Vaši zkušenost“ se na web nezveřejňují automaticky – přijdou do Netlify (**Forms → recenze**) a e-mailem. Zveřejnění recenze: přidejte položku do pole `reviews` na začátku souboru `src/pages/index.astro` (jméno a odstavce textu), commitněte a pushněte.
+Recenze zaslané e-mailem se na web nezveřejňují automaticky. Zveřejnění recenze: přidejte položku na začátek pole `reviews` v souboru `src/pages/index.astro` (jméno, datum ve formátu `YYYY-MM-DD` a odstavce textu), commitněte a pushněte.
 
 ## On-line přihláška
 

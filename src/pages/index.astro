@@ -24,7 +24,15 @@ const aboutPillars = [
 
 const reviews = [
   {
+    name: "Mia Mléčková",
+    date: "2026-11-29",
+    paragraphs: [
+      "Na rozdíl od většiny mých kamarádů jsem se na jízdy v autoškolě těšila a bylo to hlavně kvůli mojí instruktorce Dáše. Líbil se mi její lidský přístup, humor, upřímná podpora, a důraz na bezpečnost. Když jsem něčemu nerozuměla, Dáša byla vždy trpělivá. Obdivuju, že mojí lektorce nešlo jen o to „odvést si svou práci“. Naopak bylo znát, že jí skutečně záleží na tom, abych se naučila co nejlépe a nejbezpečněji řídit. Děkuji Dáši;).",
+    ],
+  },
+  {
     name: "Olena Dovbak",
+    date: "2026-07-02",
     paragraphs: [
       "Obrovské poděkování paní Dagmar Vitekerové.",
       "Je to vyborna instruktorka - velmi trpělivá, klidná, milá a ochotná. Vždy mi vse srozumitelne vysvetlila, pomohla mi opravit chyby a dodávala mi sebevědomí za volantem. Diky jejimu přistupu jsem se naucila ridit s vetsi jistotou a zkoušku jsem zvládla úspěšně.",
@@ -33,24 +41,28 @@ const reviews = [
   },
   {
     name: "Evelína Kokešová",
+    date: "2026-06-18",
     paragraphs: [
       "S autoškolou jsem byla velmi spokojená, přesvědčili mě o tom, že ne z každé autoškoly musí mít člověk strach. Skvělí a ochotní instruktoři moje byla paní Vitekerová svělá🙏🏽❤️, kteří ví co dělají a dávají do toho vše! Z jízd si odnáším jen pozitivní zkušenosti a na každou jízdu jsem se vždy těšila. …",
     ],
   },
   {
     name: "Ivana Jarošová",
+    date: "2026-05-21",
     paragraphs: [
       "Udělat si řidičský průkaz jsem poměrně dlouho odkládala, ale když jsem naznala, že nastal čas, nemohl si mě vzít pod křídla nikdo lepší než paní Dagmar. Její přístup je naprosto lidský, na nic si s vámi nehraje a jasně a pragmaticky vás vede krok za krokem s naprostým klidem a přátelskou atmosférou. I o komické momenty není nouze. Pokud dojde ke stresující situaci (jakože v Brně jich je dost), dokáže vás podržet. Díky ní jsem nabyla sebevědomí, a dá se říct, že i jistého klidu za volantem. Pakliže někdy v budoucnu dojde na kondičky, nebudu váhat oslovit opět Dagmar.",
     ],
   },
   {
     name: "Ксенія Гунько",
+    date: "2026-04-09",
     paragraphs: [
       "dělala jsem kurz s paní učitelkou Vitekerovou, je to skvělá učitelka, všechno vysvětluje srozumitelně, a vždycky se ptá co potřebujeme spolu ještě probrat, a se mnou to probírala třeba tak 100 krát, ale vždycky byla na mě hodná. A přesně díky ní jsem si i udělala na poprvé testy a napodruhé jízdy . Je úžasná učitelka.",
     ],
   },
   {
     name: "Nela Matějíčková",
+    date: "2026-03-19",
     paragraphs: [
       "Celkově jsem s autoškolou velmi spokojená. Vše mi bylo vysvětleno, komunikace byla v pořádku.",
       "S paní učitelkou jízd Vitekerovou jsem byla nesmírně spokojena, jízdy probíhaly v pořádku, vše mi bylo vysvětleno, cítila jsem se za volantem bezpečně, veškerá komunikace byla v pořádku.",
@@ -58,17 +70,26 @@ const reviews = [
   },
   {
     name: "Karolína Zapletalová",
+    date: "2025-11-06",
     paragraphs: [
       "Chtěla bych se podělit o mou velice pozitivní zkušenost s touto autoškolou.Teoretické lekce probíhaly vždy v milém duchu. Také bych chtěla moc poděkovat paní instruktorce Vitekerové, kterou jsem měla po celou dobu na jízdy. Pokaždé byla moc hodná a nikdy jsem se necítila pod tlakem nebo ve stresu. Velmi si važím jejího profesionálního a vlídného přístupu.",
     ],
   },
   {
     name: "Anna Šustková",
+    date: "2025-09-25",
     paragraphs: [
       'S autoškolou  mám velmi pozitivní zkušenost - absolvovala jsem kondiční jízdy s lektorkou paní Vitekerovou. Oceňuji především individuální přístup a to, že jsou lekce skutečně "šité na míru". Navíc se vše odehrává v přátelské atmosféře a nechybí ani smysl pro humor, takze si z jizd odnesete nejen větsi jistotu za volantem, ale i příjemný zážitek:)',
     ],
   },
 ];
+
+const reviewDateFormat = new Intl.DateTimeFormat("cs-CZ", {
+  day: "numeric",
+  month: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 const initials = (name: string) =>
   name
@@ -305,38 +326,16 @@ const initials = (name: string) =>
                     <span class="review-avatar" aria-hidden="true">
                       {initials(review.name)}
                     </span>
-                    {review.name}
+                    <span>
+                      {review.name}
+                      <time datetime={review.date}>
+                        {reviewDateFormat.format(new Date(review.date))}
+                      </time>
+                    </span>
                   </figcaption>
                 </figure>
               ))
             }
-          </div>
-          <div class="review-form-wrap" data-reveal>
-            <h3>Podělte se o Vaši zkušenost</h3>
-            <form
-              class="review-form"
-              name="recenze"
-              method="POST"
-              action="/dekujeme/"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-            >
-              <input type="hidden" name="form-name" value="recenze" />
-              <p class="honeypot">
-                <label>Nevyplňujte toto pole: <input name="bot-field" /></label>
-              </p>
-              <div class="review-field">
-                <label for="review-name">Vaše jméno</label>
-                <input id="review-name" name="Vaše jméno" type="text" autocomplete="name" required />
-              </div>
-              <div class="review-field review-field-wide">
-                <label for="review-text">Recenze</label>
-                <textarea id="review-text" name="Recenze" rows="4" required></textarea>
-              </div>
-              <button class="button button-dark" type="submit">
-                Odeslat <span aria-hidden="true">↗</span>
-              </button>
-            </form>
           </div>
         </div>
       </section>
@@ -1188,6 +1187,7 @@ const initials = (name: string) =>
     display: grid;
     width: 36px;
     height: 36px;
+    flex-shrink: 0;
     place-items: center;
     border-radius: 50%;
     background: var(--paper-deep);
@@ -1197,65 +1197,12 @@ const initials = (name: string) =>
     font-weight: 500;
   }
 
-  .review-form-wrap {
-    margin-top: 58px;
-    border-top: 1px solid var(--line);
-    padding-top: 46px;
-  }
-
-  .review-form-wrap h3 {
-    margin: 0 0 24px;
-    font-family: var(--serif);
-    font-size: clamp(25px, 3vw, 36px);
-    font-weight: 500;
-    letter-spacing: -0.04em;
-  }
-
-  .review-form {
-    display: grid;
-    grid-template-columns: 0.8fr 1.6fr;
-    align-items: start;
-    gap: 26px;
-  }
-
-  .review-field {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .review-field label {
-    margin-bottom: 8px;
+  .review-card time {
+    display: block;
+    margin-top: 4px;
     color: var(--muted);
     font-size: 14px;
-  }
-
-  .review-field input,
-  .review-field textarea {
-    width: 100%;
-    border: 0;
-    border-bottom: 1px solid rgba(45, 31, 46, 0.35);
-    border-radius: 0;
-    outline: none;
-    padding: 8px 0 12px;
-    background: transparent;
-    color: var(--ink);
-    font-size: 16px;
-    resize: vertical;
-  }
-
-  .review-field textarea {
-    min-height: 46px;
-  }
-
-  .review-field input:focus,
-  .review-field textarea:focus {
-    border-color: var(--accent);
-  }
-
-  .review-form .button {
-    grid-column: 2;
-    justify-self: start;
-    cursor: pointer;
+    font-weight: 400;
   }
 
   .pricing {
@@ -1634,8 +1581,6 @@ const initials = (name: string) =>
 
   .contact-form-wrap input:focus-visible,
   .contact-form-wrap textarea:focus-visible,
-  .review-field input:focus-visible,
-  .review-field textarea:focus-visible,
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid #f5b5a5;
@@ -2058,14 +2003,6 @@ const initials = (name: string) =>
 
     .review-card {
       padding: 30px 22px 22px;
-    }
-
-    .review-form {
-      grid-template-columns: 1fr;
-    }
-
-    .review-form .button {
-      grid-column: auto;
     }
 
     .pricing {
