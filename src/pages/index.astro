@@ -99,9 +99,9 @@ const initials = (name: string) =>
       </a>
       <nav class="main-nav" aria-label="Hlavní navigace">
         <a href="#o-mne">O mně</a>
-        <a class="nav-wide-only" href="#vyuka">Výuka</a>
         <a href="#cenik">Ceník</a>
         <a href="#reference">Reference</a>
+        <a class="nav-wide-only" href="#vyuka">Výuka</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
       <a class="header-cta" href="#prihlaska">
@@ -165,10 +165,10 @@ const initials = (name: string) =>
           </div>
           <figure class="about-figure" data-reveal>
             <img
-              src="/images/cat-illustration.jpg"
-              alt="Ilustrace hnědé kočky"
-              width="760"
-              height="1070"
+              src="/images/dagmar-vitekerova.jpg"
+              alt="Dagmar Vitekerová v autě"
+              width="524"
+              height="932"
               loading="lazy"
             />
             <figcaption>Dagmar Vitekerová</figcaption>
@@ -222,44 +222,62 @@ const initials = (name: string) =>
         </div>
       </section>
 
-      <section class="intro section-wrap" id="vyuka" aria-labelledby="intro-title">
-        <div class="intro-aside" data-reveal>
-          <p class="eyebrow"><span></span> Jezdi s Kočkou</p>
+      <section class="pricing section-wrap" id="cenik" aria-labelledby="pricing-title">
+        <div class="pricing-heading" data-reveal>
+          <div>
+            <p class="eyebrow"><span></span> Ceník</p>
+            <h2 id="pricing-title">Jasně a<br /><em>férově.</em></h2>
+          </div>
           <span class="section-number">03 / 06</span>
         </div>
-        <div class="intro-copy" data-reveal>
-          <h2 id="intro-title">Jezdi jako<br />kočka<span class="accent">.</span></h2>
-          <p class="intro-lead">Jezdi jako kočka! Jezdi s kočkou!</p>
-          <div class="service-list">
-            <article class="service-item">
-              <span class="service-icon" aria-hidden="true">01</span>
-              <div>
-                <h3>Individuální výuka skupiny B</h3>
-              </div>
-              <span class="service-arrow" aria-hidden="true">↗</span>
-            </article>
-            <article class="service-item">
-              <span class="service-icon" aria-hidden="true">02</span>
-              <div>
-                <h3>KONDIČNÍ JÍZDY pro Brno a okolí</h3>
-              </div>
-              <span class="service-arrow" aria-hidden="true">↗</span>
-            </article>
+        <div class="price-list" aria-label="Ceník autoškoly">
+          <article class="price-item" data-reveal>
+            <h3>Kondiční jízdy Brno</h3>
+            <p class="price">1 500 <span>Kč</span></p>
+            <p class="price-detail">90 min</p>
+          </article>
+          <article class="price-item" data-reveal>
+            <h3>Individuální výuka skupiny B – kompletní výcvik</h3>
+            <p class="price">23 700 <span>Kč</span></p>
+            <p class="price-detail">28 jízd</p>
+          </article>
+          <article class="price-item" data-reveal>
+            <h3>Doplňková jízda před zkouškou</h3>
+            <p class="price">1 200 <span>Kč</span></p>
+            <p class="price-detail">90 min</p>
+          </article>
+          <article class="price-item" data-reveal>
+            <h3>Opravná zkouška</h3>
+            <p class="price">700 <span>Kč</span></p>
+            <p class="price-detail">&nbsp;</p>
+          </article>
+        </div>
+        <div class="downloads" id="dokumenty" data-reveal>
+          <div class="downloads-intro">
+            <p class="eyebrow"><span></span> Ke stažení</p>
+            <h3>Dokumenty<br />k přihlášení</h3>
+            <p>
+              Žádost vytiskněte oboustranně na jeden list. Posudek zdravotní způsobilosti vyplní váš
+              praktický lékař a nesmí být starší než tři měsíce.
+            </p>
           </div>
-          <a class="button button-dark intro-cta" href={`tel:${phoneLink}`}>
-            Domluvit jízdu <span aria-hidden="true">↗</span>
-          </a>
+          <div class="download-list">
+            <a class="download-link" href={applicationPdf} download>
+              <span>
+                <strong>Žádost o přijetí k výuce a výcviku</strong>
+                <small>PDF · formulář pro přihlášení do autoškoly</small>
+              </span>
+              <span class="download-icon" aria-hidden="true">↓</span>
+            </a>
+            <a class="download-link" href={medicalPdf} download>
+              <span>
+                <strong>Posudek o zdravotní způsobilosti</strong>
+                <small>PDF · potvrzení od praktického lékaře</small>
+              </span>
+              <span class="download-icon" aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
-      </section>
-
-      <section class="portrait-band" aria-label="Jezdi s Kočkou">
-        <div class="portrait-photo" role="img" aria-label="Kočka za volantem"></div>
-        <div class="portrait-message">
-          <p class="eyebrow light-eyebrow"><span></span> Jezdi s Kočkou</p>
-          <p class="portrait-quote">„Jezdi jako kočka!<br />Jezdi s kočkou!“</p>
-          <span class="portrait-name">Dagmar Vitekerová</span>
-        </div>
-        <span class="portrait-deco" aria-hidden="true">✳</span>
       </section>
 
       <section class="reviews" id="reference" aria-labelledby="reviews-title">
@@ -323,61 +341,42 @@ const initials = (name: string) =>
         </div>
       </section>
 
-      <section class="pricing section-wrap" id="cenik" aria-labelledby="pricing-title">
-        <div class="pricing-heading" data-reveal>
-          <div>
-            <p class="eyebrow"><span></span> Ceník</p>
-            <h2 id="pricing-title">Jasně a<br /><em>férově.</em></h2>
-          </div>
+      <section class="intro section-wrap" id="vyuka" aria-labelledby="intro-title">
+        <div class="intro-aside" data-reveal>
+          <p class="eyebrow"><span></span> Jezdi s Kočkou</p>
           <span class="section-number">05 / 06</span>
         </div>
-        <div class="price-list" aria-label="Ceník autoškoly">
-          <article class="price-item" data-reveal>
-            <h3>Kondiční jízdy Brno</h3>
-            <p class="price">1 500 <span>Kč</span></p>
-            <p class="price-detail">90 min</p>
-          </article>
-          <article class="price-item" data-reveal>
-            <h3>Individuální výuka skupiny B – kompletní výcvik</h3>
-            <p class="price">23 700 <span>Kč</span></p>
-            <p class="price-detail">28 jízd</p>
-          </article>
-          <article class="price-item" data-reveal>
-            <h3>Doplňková jízda před zkouškou</h3>
-            <p class="price">1 200 <span>Kč</span></p>
-            <p class="price-detail">90 min</p>
-          </article>
-          <article class="price-item" data-reveal>
-            <h3>Opravná zkouška</h3>
-            <p class="price">700 <span>Kč</span></p>
-            <p class="price-detail">&nbsp;</p>
-          </article>
+        <div class="intro-copy" data-reveal>
+          <h2 id="intro-title">Jezdi jako<br />kočka<span class="accent">.</span></h2>
+          <p class="intro-lead">Jezdi jako kočka! Jezdi s kočkou!</p>
+          <div class="service-list">
+            <article class="service-item">
+              <span class="service-icon" aria-hidden="true">01</span>
+              <div>
+                <h3>Individuální výuka skupiny B</h3>
+              </div>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-item">
+              <span class="service-icon" aria-hidden="true">02</span>
+              <div>
+                <h3>KONDIČNÍ JÍZDY pro Brno a okolí</h3>
+              </div>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+          </div>
+          <a class="button button-dark intro-cta" href={`tel:${phoneLink}`}>
+            Domluvit jízdu <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <div class="downloads" id="dokumenty" data-reveal>
-          <div class="downloads-intro">
-            <p class="eyebrow"><span></span> Ke stažení</p>
-            <h3>Dokumenty<br />k přihlášení</h3>
-            <p>
-              Žádost vytiskněte oboustranně na jeden list. Posudek zdravotní způsobilosti vyplní váš
-              praktický lékař a nesmí být starší než tři měsíce.
-            </p>
-          </div>
-          <div class="download-list">
-            <a class="download-link" href={applicationPdf} download>
-              <span>
-                <strong>Žádost o přijetí k výuce a výcviku</strong>
-                <small>PDF · formulář pro přihlášení do autoškoly</small>
-              </span>
-              <span class="download-icon" aria-hidden="true">↓</span>
-            </a>
-            <a class="download-link" href={medicalPdf} download>
-              <span>
-                <strong>Posudek o zdravotní způsobilosti</strong>
-                <small>PDF · potvrzení od praktického lékaře</small>
-              </span>
-              <span class="download-icon" aria-hidden="true">↓</span>
-            </a>
-          </div>
+      </section>
+
+      <section class="portrait-band" aria-label="Jezdi s Kočkou">
+        <div class="portrait-photo" role="img" aria-label="Kočka za volantem"></div>
+        <div class="portrait-message">
+          <p class="eyebrow light-eyebrow"><span></span> Jezdi s Kočkou</p>
+          <p class="portrait-quote">„Jezdi jako kočka!<br />Jezdi s kočkou!“</p>
+          <span class="portrait-name">Dagmar Vitekerová</span>
         </div>
       </section>
 
@@ -544,7 +543,7 @@ const initials = (name: string) =>
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: -0.04em;
   }
@@ -570,7 +569,7 @@ const initials = (name: string) =>
     display: flex;
     gap: clamp(24px, 4vw, 58px);
     margin-left: 9%;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .main-nav a,
@@ -593,7 +592,7 @@ const initials = (name: string) =>
     gap: 18px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.58);
     padding: 10px 0;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .hero {
@@ -613,7 +612,7 @@ const initials = (name: string) =>
   }
 
   .hero-image {
-    background-image: url("/images/woman-driving.jpg");
+    background-image: url("/images/woman-driving-pink.jpg");
     background-position: center 54%;
     background-size: cover;
     transform: scale(1.02);
@@ -638,7 +637,7 @@ const initials = (name: string) =>
     gap: 10px;
     margin: 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -682,7 +681,7 @@ const initials = (name: string) =>
   .hero-copy {
     margin: 0 0 31px 5px;
     color: rgba(255, 255, 255, 0.82);
-    font-size: clamp(13px, 1.15vw, 15px);
+    font-size: clamp(16px, 1.3vw, 18px);
     line-height: 1.8;
   }
 
@@ -699,7 +698,7 @@ const initials = (name: string) =>
     padding: 0 20px;
     border: 1px solid transparent;
     border-radius: 2px;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 600;
     transition:
       background 180ms ease,
@@ -740,7 +739,7 @@ const initials = (name: string) =>
     align-items: center;
     gap: 10px;
     color: rgba(255, 255, 255, 0.74);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.14em;
   }
 
@@ -758,7 +757,7 @@ const initials = (name: string) =>
     align-items: center;
     gap: 13px;
     color: white;
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.6;
   }
 
@@ -815,7 +814,7 @@ const initials = (name: string) =>
   .application-content > p {
     max-width: 430px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.8;
   }
 
@@ -833,7 +832,7 @@ const initials = (name: string) =>
     gap: 9px;
     border-bottom: 1px solid var(--line);
     padding: 8px 0;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
   }
 
@@ -848,7 +847,7 @@ const initials = (name: string) =>
     border-radius: 50%;
     color: var(--accent);
     font-family: var(--serif);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.1;
     text-align: center;
     transform: rotate(12deg);
@@ -880,7 +879,7 @@ const initials = (name: string) =>
 
   .section-number {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.14em;
   }
 
@@ -917,7 +916,7 @@ const initials = (name: string) =>
   .service-icon {
     color: var(--accent);
     font-family: var(--serif);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .service-item h3 {
@@ -929,7 +928,7 @@ const initials = (name: string) =>
   .service-item p {
     margin: 6px 0 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .service-arrow {
@@ -994,7 +993,7 @@ const initials = (name: string) =>
     bottom: 14px;
     left: 18px;
     font-family: var(--serif);
-    font-size: 15px;
+    font-size: 16px;
     font-style: italic;
   }
 
@@ -1019,7 +1018,7 @@ const initials = (name: string) =>
   .about-closing > p {
     max-width: 560px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.85;
   }
 
@@ -1053,7 +1052,7 @@ const initials = (name: string) =>
   .pillar-number {
     color: var(--accent);
     font-family: var(--serif);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .pillar h4 {
@@ -1065,7 +1064,7 @@ const initials = (name: string) =>
   .pillar p {
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.75;
   }
 
@@ -1101,7 +1100,7 @@ const initials = (name: string) =>
   .duration-number small {
     margin-top: 8px;
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -1110,7 +1109,7 @@ const initials = (name: string) =>
   .about-duration p {
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.8;
   }
 
@@ -1170,7 +1169,7 @@ const initials = (name: string) =>
 
   .review-card blockquote p {
     margin: 0 0 12px;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.75;
   }
 
@@ -1181,7 +1180,7 @@ const initials = (name: string) =>
     margin-top: 20px;
     border-top: 1px solid var(--line);
     padding-top: 18px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
   }
 
@@ -1194,7 +1193,7 @@ const initials = (name: string) =>
     background: var(--paper-deep);
     color: var(--plum);
     font-family: var(--serif);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
   }
 
@@ -1227,7 +1226,7 @@ const initials = (name: string) =>
   .review-field label {
     margin-bottom: 8px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .review-field input,
@@ -1240,7 +1239,7 @@ const initials = (name: string) =>
     padding: 8px 0 12px;
     background: transparent;
     color: var(--ink);
-    font-size: 14px;
+    font-size: 16px;
     resize: vertical;
   }
 
@@ -1321,7 +1320,7 @@ const initials = (name: string) =>
   .price span {
     color: var(--accent);
     font-family: var(--sans);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0;
   }
@@ -1331,7 +1330,7 @@ const initials = (name: string) =>
     grid-row: 2;
     margin: -7px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     text-align: right;
   }
 
@@ -1357,7 +1356,7 @@ const initials = (name: string) =>
     max-width: 380px;
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.8;
   }
 
@@ -1386,14 +1385,14 @@ const initials = (name: string) =>
   }
 
   .download-link strong {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
   }
 
   .download-link small {
     margin-top: 7px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .download-icon {
@@ -1444,16 +1443,7 @@ const initials = (name: string) =>
 
   .portrait-name {
     color: rgba(255, 255, 255, 0.65);
-    font-size: 12px;
-  }
-
-  .portrait-deco {
-    position: absolute;
-    right: 7%;
-    bottom: -34px;
-    color: rgba(245, 181, 165, 0.22);
-    font-size: 170px;
-    line-height: 1;
+    font-size: 14px;
   }
 
   .application {
@@ -1526,7 +1516,7 @@ const initials = (name: string) =>
   .application-credit {
     margin: 16px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.6;
   }
 
@@ -1560,7 +1550,7 @@ const initials = (name: string) =>
   .contact-name {
     margin: 0 0 23px;
     color: rgba(255, 255, 255, 0.76);
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.7;
   }
 
@@ -1580,7 +1570,7 @@ const initials = (name: string) =>
 
   .contact-address {
     margin: 31px 0 0;
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.7;
   }
 
@@ -1588,7 +1578,7 @@ const initials = (name: string) =>
     display: block;
     margin-bottom: 7px;
     color: rgba(255, 255, 255, 0.5);
-    font-size: 10px;
+    font-size: 14px;
     letter-spacing: 0.13em;
     text-transform: none;
   }
@@ -1596,7 +1586,7 @@ const initials = (name: string) =>
   .contact-hours,
   .social-link {
     color: rgba(255, 255, 255, 0.72);
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .social-link {
@@ -1620,7 +1610,7 @@ const initials = (name: string) =>
   .contact-form-wrap label {
     margin: 19px 0 8px;
     color: rgba(255, 255, 255, 0.77);
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .contact-form-wrap input,
@@ -1633,7 +1623,7 @@ const initials = (name: string) =>
     padding: 8px 0 12px;
     background: transparent;
     color: white;
-    font-size: 14px;
+    font-size: 16px;
     resize: vertical;
   }
 
@@ -1674,12 +1664,12 @@ const initials = (name: string) =>
     padding: 0 7.1%;
     background: #332139;
     color: rgba(255, 255, 255, 0.68);
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .footer-wordmark {
     color: white;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .footer-wordmark .wordmark-icon {
@@ -1712,7 +1702,7 @@ const initials = (name: string) =>
   .thanks-page p:not(.eyebrow) {
     margin-bottom: 28px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.8;
   }
 
@@ -1823,6 +1813,27 @@ const initials = (name: string) =>
     }
   }
 
+  @media (max-width: 700px) {
+    .site-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 12px;
+      padding: 12px 6%;
+    }
+
+    .main-nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-cta {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
   @media (max-width: 600px) {
     html {
       scroll-padding-top: 66px;
@@ -1830,12 +1841,11 @@ const initials = (name: string) =>
 
     .site-header {
       min-height: 68px;
-      padding: 0 6%;
     }
 
     .wordmark {
       gap: 7px;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .wordmark-icon {
@@ -1844,18 +1854,12 @@ const initials = (name: string) =>
       font-size: 16px;
     }
 
-    .main-nav {
-      gap: 10px;
-      font-size: 9px;
-    }
-
     .nav-wide-only {
       display: none;
     }
 
     .header-cta {
       gap: 9px;
-      font-size: 11px;
     }
 
     .hero {
@@ -1884,19 +1888,17 @@ const initials = (name: string) =>
 
     .hero-copy {
       max-width: 300px;
-      font-size: 13px;
     }
 
     .hero .button {
       max-width: 100%;
       gap: 17px;
-      font-size: 11px;
     }
 
     .hero-note {
       right: 7%;
       bottom: 7%;
-      font-size: 10px;
+      font-size: 12px;
     }
 
     .hero-index {
@@ -1938,7 +1940,7 @@ const initials = (name: string) =>
       right: -4px;
       bottom: 26px;
       width: 66px;
-      font-size: 10px;
+      font-size: 12px;
     }
 
     .button-row {
@@ -2010,7 +2012,6 @@ const initials = (name: string) =>
     .about-figure figcaption {
       bottom: 10px;
       left: 12px;
-      font-size: 13px;
     }
 
     .about-copy h2 {
@@ -2197,6 +2198,12 @@ const initials = (name: string) =>
     .site-footer > span {
       order: 1;
       width: 100%;
+    }
+  }
+
+  @media (max-height: 700px) {
+    .hero {
+      min-height: 700px;
     }
   }
 
