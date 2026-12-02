@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="29" fill="#faf3f4" stroke="#492b49" stroke-width="3"/>
+  <text x="25" y="46" fill="#2d1f2e" font-family="Georgia, 'Times New Roman', serif" font-size="41" text-anchor="middle">J</text>
+  <text x="42" y="46" fill="#d8665a" font-family="Georgia, 'Times New Roman', serif" font-size="41" text-anchor="middle">!</text>
+</svg>
